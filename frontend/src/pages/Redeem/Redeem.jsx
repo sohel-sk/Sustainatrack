@@ -67,7 +67,7 @@ const Redeem = () => {
         alert("Please login to redeem points");
         return;
       }
-      const response = await fetch("http://localhost:5000/api/gamification/points", {
+      const response = await fetch(`${process.env.REACT_APP_BACKEND_URL}/api/gamification/points`, {
         method: "GET",
         headers: {
           "Content-Type": "application/json",
@@ -105,7 +105,7 @@ const Redeem = () => {
       setPoints(updatedPoints);
   
       try {
-        const resp = await fetch("http://localhost:5000/api/gamification/redeem-reward", {
+        const resp = await fetch(`${process.env.REACT_APP_BACKEND_URL}/api/gamification/redeem-reward`, {
           method: "PUT",
           headers: {
             "Content-Type": "application/json",

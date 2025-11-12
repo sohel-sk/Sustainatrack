@@ -398,7 +398,7 @@ const Result = () => {
           headers.Authorization = `Bearer ${token}`;
         }
 
-        const res = await fetch("http://localhost:5000/api/footprint/calculate", {
+        const res = await fetch(`${process.env.REACT_APP_BACKEND_URL}/api/footprint/calculate`, {
           method: "POST",
           headers: headers,
           body: JSON.stringify(userData),
@@ -413,6 +413,7 @@ const Result = () => {
         let pointsEarned = Math.max(0, Math.min(100, 100 - ((data.footprint.total / 500) * 100)));
         updateRewardPoints(Math.round(pointsEarned));
       }
+      console.log("Data received and request is going to backend:", data);
 
     } catch (error) {
       console.error("Error:", error);

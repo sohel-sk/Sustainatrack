@@ -227,6 +227,10 @@ const AuthPage = () => {
   // Handle Signup
   const handleSignup = async (e) => {
     e.preventDefault();
+    if (signupData.password.length < 6) { 
+      alert("Password must be at least 6 characters long.");
+      return;
+    }
     try {
       const response = await fetch(`${process.env.REACT_APP_BACKEND_URL}/api/auth/register`, {
         method: "POST",
@@ -265,7 +269,7 @@ const AuthPage = () => {
   const handleLogin = async (e) => {
     e.preventDefault();
     try {
-      const response = await fetch("http://localhost:5000/api/auth/login", {
+      const response = await fetch(`${process.env.REACT_APP_BACKEND_URL}/api/auth/login`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(loginData),

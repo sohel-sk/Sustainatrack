@@ -417,7 +417,7 @@ const QuizSection = ({
 
       console.log("Sending data:", formData);
 
-      const res = await fetch("http://localhost:5000/api/bill/verify", {
+      const res = await fetch(`${process.env.REACT_APP_BACKEND_URL}/api/bill/verify`, {
         method: "POST",
         headers: {
           Authorization: `Bearer ${token}`, // Replace with actual token
